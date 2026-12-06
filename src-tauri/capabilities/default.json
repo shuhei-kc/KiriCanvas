@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "メインウィンドウ。アプリ自身のコマンド (ファイル・前例 DB) は Rust 側で範囲を絞る",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

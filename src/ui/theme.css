@@ -1,0 +1,131 @@
+/* ダーク配色のトークン。ライトモードは作らない。 */
+@font-face {
+  font-family: "BIZ UDGothic";
+  src: url("../assets/fonts/BIZUDGothic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "BIZ UDGothic";
+  src: url("../assets/fonts/BIZUDGothic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  --font: "BIZ UDGothic", monospace;
+  --bg: #1e1e1e;
+  --panel: #252526;
+  --panel-2: #2d2d30;
+  --panel-3: #37373d;
+  --border: #3c3c3c;
+  --text: #d8d8d8;
+  --text-dim: #9a9a9a;
+  --accent: #f0508f;
+  --path: #d9487f;
+  --line: #9a9a9a;
+  --comment: #9fd39a;
+  --fold: #f4b8cb;
+  --group-selected: #e0b84d;
+  --hover-sibling: #b5d98a;
+  --weighted: #2f6fd0; /* 重みが 1 より大きい手: 左端の帯。手番色の上で選択のピンク・グループの金と区別できる青 */
+  --warn: #f07167; /* 警告・エラー: 選択のピンクや +n の地と区別できる赤系 (bg の上で 5.8:1) */
+  --notice: #8fb3d9;
+  --node-black: #f2ebe5; /* 指した後が先手番 (= 後手の手) */
+  --node-white: #dcebee; /* 指した後が後手番 (= 先手の手) */
+  --node-text: #1b1b1b;
+  --board: #464646; /* 旧版のダーク配色と同じ */
+  --board-line: #000000;
+  --legal: rgba(0, 0, 0, 0.26); /* 合法手: マスの内側を少し沈める (旧版 #212121 より控えめ) */
+  --board-select: skyblue; /* 選んだ駒: 旧版と同じ skyblue の枠 */
+  --board-last: lightgreen; /* 最終手 (指した先): 旧版と同じ lightgreen の枠 */
+  --board-last-from: lightgreen; /* 最終手 (移動元): 旧版は移動元も同じ枠 */
+  --hand-count: #ffffff; /* 持ち駒の枚数の数字 (黒の縁取りで、駒や盤に重なっても読める) */
+  --hand-count-outline: #000000;
+  --arrow: deeppink; /* 候補手の矢印 */
+  --arrow-plus: red; /* 成る手の矢印に添える + */
+  --grid: #303030;
+  --grid-selected: #6a6a6a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * ウェブページではなくアプリとして振る舞う:
+ * - ページ全体はスクロールしない・跳ねない (各エリアのスクロールが端に来ても、外へ伝えない)
+ * - ドラッグで文字やキャンバスが選択されない (入力欄とコメントなど、文字を扱う所だけ選べる)
+ */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#app {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#app input,
+#app textarea,
+#app [contenteditable="true"],
+#app .selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+/*
+ * スクロールが端に来ても外へ伝えない (overscroll-behavior: contain) のは、スクロールする所 (overflow: auto / scroll) にだけ書く。
+ * 全要素 (#app *) に付けると、はみ出しを隠すだけの要素 (表のセル・棋譜欄の列など。overflow: hidden) でホイールが止まり、
+ * その外の表や一覧がホイールで動かなくなる。
+ */
+canvas {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+button {
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--panel-3);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+textarea {
+  resize: vertical;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

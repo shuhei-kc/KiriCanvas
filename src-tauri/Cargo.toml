@@ -1,0 +1,33 @@
+[package]
+name = "kiricanvas"
+version = "1.0.0"
+description = "KiriCanvas デスクトップ版 (Tauri)"
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+[workspace]
+members = ["usi"]
+
+[lib]
+name = "kiricanvas_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# KiriCompass (KC2) の前例 DB を読み取り専用で開く。SQLite は同梱 (OS の版に依らない)
+rusqlite = { version = "0.37", features = ["bundled"] }
+# KC2 の局面キー: blake2b (8 バイト) で SFEN の主要部をハッシュしたもの
+blake2 = "0.10"
+# USI エンジンの層 (プロセス・状態機械・info の読み取り)。Tauri に依らず、偽エンジンでテストする
+kiricanvas-usi = { path = "usi" }
+
+[dev-dependencies]
+tempfile = "3"

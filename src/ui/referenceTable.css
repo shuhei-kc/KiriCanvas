@@ -1,0 +1,139 @@
+/* 前例・候補手の表 (共通)。要素が多いアプリなので詰めるが、文字は 12px・行は 19px で読める高さを保つ。
+   装飾は足さない (縞・縦罫は無し)。数字は等幅の桁揃え。 */
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 6px;
+  flex: none;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+header strong {
+  font-weight: 700;
+}
+/* 見出しを 2 行にするとき (前例・候補手。各行は 1 行の見出しと同じ高さ。2 つの表の見出しの行がそろう) */
+header.rows {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  height: auto;
+  padding: 0;
+}
+header .row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.grow {
+  flex: 1;
+}
+.dim {
+  color: var(--text-dim);
+}
+.err {
+  color: var(--warn);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag {
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--notice);
+  font-size: 11px;
+  line-height: 15px;
+}
+header button.small,
+header select {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+header button.icon {
+  height: 18px;
+  width: 18px;
+  padding: 0;
+  line-height: 16px;
+}
+button.link {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+th,
+td {
+  height: 19px;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  border-bottom: 1px solid var(--grid);
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.r {
+  text-align: right;
+}
+button.sort {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+button.sort.on {
+  color: var(--text);
+  font-weight: 700;
+}
+tbody tr:hover {
+  background: var(--panel-2);
+}
+tbody tr.selected {
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+}
+tr.empty td,
+tr.more td {
+  color: var(--text-dim);
+}

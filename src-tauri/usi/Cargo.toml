@@ -1,0 +1,17 @@
+[package]
+name = "kiricanvas-usi"
+version = "1.0.0"
+description = "KiriCanvas の USI エンジン層 (プロセス・状態機械・info の読み取り)。Tauri に依らず、偽エンジンでテストする"
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
+# 強制終了を子プロセスごと (プロセスグループ) 行うため
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

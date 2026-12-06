@@ -1,0 +1,13 @@
+node_modules/
+dist/
+# エージェントの一時ファイル (確認用のスクリプト・ログ・スクリーンショット)
+.tmp/
+# sbk-kit の出力 (検証用に生成したファイル)
+kit-out/
+*.sbk
+!tests/fixtures/*.sbk
+# Tauri のビルド結果
+src-tauri/target/
+src-tauri/gen/
+# macOS
+.DS_Store
