@@ -121,14 +121,15 @@ KIRICANVAS_KC2_EXPECT=<expect.json> npm test -- tests/kc2.test.ts
 ## 6. リリースの手順
 
 1. `package.json`・`src-tauri/tauri.conf.json`・`src-tauri/Cargo.toml`・`src-tauri/usi/Cargo.toml` の version を上げる (同じ番号。`package-lock.json` と `Cargo.lock` も合わせる)。
-2. `CHANGELOG.md` に利用者の言葉で変更を書く (「ツリー: …」「盤: …」「.sbk: …」)。
+2. 変更点を利用者の言葉でまとめる (「ツリー: …」「盤: …」「.sbk: …」)。6 の Release の本文に書く (変更履歴のファイルは置かない)。
 3. `npm ci && npm run typecheck && npm test && npm run build`。
 4. Mac で `npm run desktop:build`、Windows で `npm run desktop:build:win`。バージョン情報の「ライセンスの一覧」に
-   デスクトップ版のクレートの節があることを確かめる。できたものを zip にし、SHA-256 を取る。
+   デスクトップ版のクレートの節があることを確かめる。Mac は `codesign -dv` で `Signature=adhoc` と出ることも確かめる。
+   できたものを zip にし、SHA-256 を取る。
 
    ```sh
    shasum -a 256 KiriCanvas-<version>-mac.zip        # Mac
-   certutil -hashfile kiricanvas-<version>-win.zip SHA256   # Windows
+   certutil -hashfile KiriCanvas-<version>-win.zip SHA256   # Windows
    ```
 
 5. ブラウザ版を公開するなら、`dist/` を置く。
@@ -136,4 +137,5 @@ KIRICANVAS_KC2_EXPECT=<expect.json> npm test -- tests/kc2.test.ts
 7. タグ `v<version>`。
 
 署名・公証 (Apple Developer ID、Windows のコード署名) はしていない。当面は SHA-256 の公開で代える。
+Mac はアドホック署名だけする (`src-tauri/tauri.conf.json` の `bundle.macOS.signingIdentity` が `"-"`)。署名が無いと、ダウンロードした `.app` が Apple Silicon で「壊れている」と出て開けないことがあるため。
 署名するようになったら [MANUAL.md の 2.2](MANUAL.md#22-デスクトップ版-mac--windows) を直す。

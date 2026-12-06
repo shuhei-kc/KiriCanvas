@@ -45,7 +45,7 @@ shasum -a 256 KiriCanvas-<version>-mac.zip
 ```
 
 ```powershell
-certutil -hashfile kiricanvas-<version>-win.zip SHA256
+certutil -hashfile KiriCanvas-<version>-win.zip SHA256
 ```
 
 値が違うものは開かずに知らせてほしい。
